@@ -21,7 +21,9 @@
   h2 { font-size:26px; }
   .when { color:var(--muted); font-size:14px; }
   article p.what { margin-top:10px; }
-  ul { margin:12px 0 0 20px; color:var(--muted); }
+  h3 { font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-top:16px; }
+  article p.case { color:var(--muted); margin-top:4px; }
+  ul { margin:4px 0 0 20px; color:var(--muted); }
   li { margin-bottom:6px; }
   .go { display:inline-block; margin-top:14px; background:var(--accent); color:#fff; text-decoration:none; padding:9px 16px; border-radius:8px; font-weight:600; font-size:15px; }
   figure img { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:10px; }
@@ -46,11 +48,17 @@
       <h2>Squad</h2>
       <div class="when">Figma prototype</div>
       <p class="what">A mobile app for finding and merging friend groups to work or go out with.</p>
+      <h3>Problem</h3>
+      <p class="case">I wanted a way for adults to meet new people, both by locking in together, which young adults have recently picked up, and by going out, which everyone already loves.</p>
+      <h3>What I did</h3>
       <ul>
-        <li>Defined features and screen flows for a 300-screen Figma prototype</li>
-        <li>Gathered feedback from 6 peers and pivoted from a group-dating app to a squad-based social app with Work and Play modes</li>
-        <li>Iterated the streak system through 4 versions and landed on daily streaks, which matches what users expect from other apps</li>
+        <li>Started it as a group-dating app, then pivoted to a squad-based social app with Work and Play modes after feedback from 6 peers</li>
+        <li>Made merging a request the other squad accepts, never automatic</li>
+        <li>Dropped a separate preferences screen because preferences change, and used filters instead</li>
+        <li>Iterated the streak through 4 versions and landed on daily streaks, which match what users expect from other apps</li>
       </ul>
+      <h3>Result</h3>
+      <p class="case">A 300-screen clickable Figma prototype.</p>
       <a class="go" href="https://www.figma.com/proto/VTkv8f03jm4PHQrqrsgUvu/Squad-Finder-Prototype?node-id=8-2&amp;starting-point-node-id=8:2&amp;scaling=scale-down&amp;content-scaling=fixed&amp;hide-ui=1&amp;hotspot-hints=0">Try the prototype</a>
     </div>
     <figure class="phone"><img src="img/squad.png" alt="A screen from the Squad prototype"></figure>
@@ -61,12 +69,17 @@
       <h2>Clearance</h2>
       <div class="when">Chrome extension and iPhone Shortcut</div>
       <p class="what">Blocks distracting sites until your work is done, built with AI coding tools.</p>
+      <h3>Problem</h3>
+      <p class="case">Most site blockers can be turned off with one click, so they stop working the moment you want to skip your work.</p>
+      <h3>What I did</h3>
       <ul>
-        <li>Defined the unblock rules from Google Tasks, email, Canvas due dates, job applications and unanswered LinkedIn messages, so students and people with jobs can both use it</li>
+        <li>Made it check real work on its own (Google Tasks, email, Canvas due dates, job applications and unanswered LinkedIn messages), so there is no box to tick to get around it</li>
+        <li>Let each person turn on only the checks that fit them, so students and people with jobs can both use it</li>
+        <li>Used one backend in the user's own Google account for both the browser and the phone, and kept the last answer when a source fails instead of unblocking</li>
         <li>Added a daily streak, a free time window and your own list of blocked sites, with suggestions from Chrome history</li>
-        <li>Used one backend in the user's own Google account to serve both the browser and the phone</li>
-        <li>Published it on GitHub with a setup guide so anyone can run it for free</li>
       </ul>
+      <h3>Result</h3>
+      <p class="case">Published on GitHub with a setup guide, so anyone can run it for free.</p>
       <a class="go" href="https://github.com/Kodozki/clearance">View on GitHub</a>
     </div>
     <figure><img src="img/clearance.png" alt="The Clearance blocked page listing work left to do, with example data"></figure>
@@ -77,11 +90,17 @@
       <h2>Switch Score</h2>
       <div class="when">NBA defense analytics site</div>
       <p class="what">Measures how well NBA players guard multiple positions, built with AI coding tools.</p>
+      <h3>Problem</h3>
+      <p class="case">Coaches want players who can switch onto anyone, but there was no single number for whether a player can cover three positions on both ends.</p>
+      <h3>What I did</h3>
       <ul>
-        <li>Used Python to process 2026–27 NBA.com and databallr data</li>
-        <li>Designed a 0 to 100 score and a lineup finder that ranks five-man lineups by fit</li>
-        <li>Tested the score against existing defensive ratings and revised the formula based on the results</li>
+        <li>Used Python to process 2026–27 NBA.com and databallr matchup data</li>
+        <li>Designed a 0 to 100 score, and set a player's position by who he actually guards, after an earlier version double-counted his stats</li>
+        <li>Weighted offense and defense 50/50 so a player's score doesn't move without him playing differently</li>
+        <li>Built a lineup finder that ranks five-man lineups by fit</li>
       </ul>
+      <h3>Result</h3>
+      <p class="case">The defense part held up from one half of the season to the other (0.29 correlation, versus 0.05 for plain FG% allowed, through Nov 28), and the score correlates 0.35 with DPM, so it is related to overall defense but measures something different.</p>
       <a class="go" href="https://kodozki.github.io/switch-score/">Open the site</a>
     </div>
     <figure><img src="img/switch-score.png" alt="The Switch Score website"></figure>
