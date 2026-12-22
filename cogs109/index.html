@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting NBA scoring | Thomas Ton</title>
+<meta name="description" content="COGS 109 class project predicting early NBA scoring from the draft combine and college stats.">
+<link rel="stylesheet" href="../class.css">
+</head>
+<body>
+<main>
+  <a href="../">Back to portfolio</a>
+  <h1>Predicting NBA scoring</h1>
+  <p class="meta">COGS 109 Modeling and Data Analysis, Fall 2026, group of 3</p>
+
+  <h2>Question</h2>
+  <p>Before the draft, can you tell who will score in the NBA? We used draft combine measurements and college stats for 770 players to predict their scoring over the next three seasons.</p>
+
+  <h2>My part</h2>
+  <ul>
+    <li><b>Linear regression</b> using only combine measurements, to see how far they go without college stats</li>
+    <li><b>Forward stepwise logistic regression</b>, which added one predictor at a time and kept 11 of 24</li>
+    <li><b>Decision tree</b>, which got the prediction down to three questions</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 720 330" role="img" aria-label="Decision tree with three questions: agility drill time, sprint time and college points per game" font-family="Avenir Next, Avenir, Segoe UI, Helvetica Neue, sans-serif" fill="#1e1b2e"><line x1="360" y1="62" x2="190" y2="112" stroke="#8d87a3"/><text x="255.0" y="89.0" text-anchor="middle" font-size="14" fill="#5f5b6e">Yes</text><line x1="360" y1="62" x2="530" y2="112" stroke="#8d87a3"/><text x="465.0" y="89.0" text-anchor="middle" font-size="14" fill="#5f5b6e">No</text><line x1="190" y1="174" x2="95" y2="232" stroke="#8d87a3"/><text x="122.5" y="205.0" text-anchor="middle" font-size="14" fill="#5f5b6e">Yes</text><line x1="190" y1="174" x2="275" y2="232" stroke="#8d87a3"/><text x="252.5" y="205.0" text-anchor="middle" font-size="14" fill="#5f5b6e">No</text><line x1="530" y1="174" x2="450" y2="232" stroke="#8d87a3"/><text x="470.0" y="205.0" text-anchor="middle" font-size="14" fill="#5f5b6e">Yes</text><line x1="530" y1="174" x2="625" y2="232" stroke="#8d87a3"/><text x="597.5" y="205.0" text-anchor="middle" font-size="14" fill="#5f5b6e">No</text><rect x="210.0" y="2" width="300" height="60" rx="8" fill="#ffffff" stroke="#8d87a3"/><text x="360" y="37" text-anchor="middle" font-size="15" font-weight="600">Agility drill in 11.22 seconds or less?</text><rect x="60.0" y="112" width="260" height="62" rx="8" fill="#ffffff" stroke="#8d87a3"/><text x="190" y="138" text-anchor="middle" font-size="15" font-weight="600">Sprint in 3.29 seconds or less?</text><text x="190" y="160" text-anchor="middle" font-size="15">367 players</text><rect x="390.0" y="112" width="280" height="62" rx="8" fill="#ffffff" stroke="#8d87a3"/><text x="530" y="138" text-anchor="middle" font-size="15" font-weight="600">10.7 college points a game or less?</text><text x="530" y="160" text-anchor="middle" font-size="15">249 players</text><rect x="8.0" y="232" width="168" height="84" rx="8" fill="#e9e5f7" stroke="#463a86"/><text x="92" y="258" text-anchor="middle" font-size="15" font-weight="600">Predict: above</text><text x="92" y="280" text-anchor="middle" font-size="15">61% scored above</text><text x="92" y="302" text-anchor="middle" font-size="15">314 players</text><rect x="188.0" y="232" width="168" height="84" rx="8" fill="#f4f1ea" stroke="#cfc9bb"/><text x="272" y="258" text-anchor="middle" font-size="15" font-weight="600">Predict: below</text><text x="272" y="280" text-anchor="middle" font-size="15">34% scored above</text><text x="272" y="302" text-anchor="middle" font-size="15">53 players</text><rect x="364.0" y="232" width="168" height="84" rx="8" fill="#f4f1ea" stroke="#cfc9bb"/><text x="448" y="258" text-anchor="middle" font-size="15" font-weight="600">Predict: below</text><text x="448" y="280" text-anchor="middle" font-size="15">14% scored above</text><text x="448" y="302" text-anchor="middle" font-size="15">29 players</text><rect x="544.0" y="232" width="168" height="84" rx="8" fill="#f4f1ea" stroke="#cfc9bb"/><text x="628" y="258" text-anchor="middle" font-size="15" font-weight="600">Predict: below</text><text x="628" y="280" text-anchor="middle" font-size="15">44% scored above</text><text x="628" y="302" text-anchor="middle" font-size="15">220 players</text></svg>
+    <figcaption>My decision tree. It predicts whether a player will score above or below 5.65 points a game, the middle of the group. The percentages are from the 616 players it learned from.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../img/nba-tree-depth.png" alt="Chart of error rate by tree depth. Training error keeps falling while error on held-out players stays about the same.">
+    <figcaption>Why the tree is so small: bigger trees kept getting better on players they had already seen (gray) but not on new ones (blue), so I chose the simpler one.</figcaption>
+  </figure>
+
+  <h2>Result</h2>
+  <p>On 154 players it had never seen, the tree was right 65.6% of the time and the stepwise model 63.6%, compared with 50% for guessing. So pre-draft numbers help, but they leave a lot unexplained.</p>
+
+  <h2>What I'd watch out for</h2>
+  <p>Players who skipped the combine drills had their times filled in with the middle value, which put them in the same group as the fast players. That was 110 of the 314 players in the "above" group, so the agility question is not only measuring speed.</p>
+
+  <p class="note">Done in Python, with help from AI coding tools.</p>
+</main>
+</body>
+</html>

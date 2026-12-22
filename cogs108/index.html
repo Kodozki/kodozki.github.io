@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who gets answers? | Thomas Ton</title>
+<meta name="description" content="COGS 108 class project on U.S. homicide solve rates, by region and year.">
+<link rel="stylesheet" href="../class.css">
+</head>
+<body>
+<main>
+  <a href="../">Back to portfolio</a>
+  <h1>Who gets answers?</h1>
+  <p class="meta">COGS 108 Data Science in Practice, Fall 2026, group of 4</p>
+
+  <h2>Question</h2>
+  <p>Are some homicide victims less likely to have their case solved? We looked at U.S. victim records from 1980 to 2023, collected by the Murder Accountability Project.</p>
+
+  <h2>My part</h2>
+  <p>I did the region and year analysis: how the solve rate changes by where and when a homicide happened. The group then accounted for both, along with weapon type, when comparing victims.</p>
+
+  <figure>
+    <img src="../img/homicide-region.png" alt="Bar chart of the share of homicides marked solved by region: South 74.8%, West 68.6%, Midwest 67.9%, Northeast 62.7%">
+    <figcaption>The South had the highest share solved and the Northeast had the lowest, a gap of about 12 percentage points. Regions also differ in their mix of victims and weapons, so part of the gap may come from that.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="../img/homicide-year.png" alt="Line chart of the share of homicides marked solved each year, between about 67% and 75%, with the number of records per year below">
+    <figcaption>The share solved was highest in 1981 (74.6%) and lowest in 2016 (66.8%). It rose every year after 2020 and reached 74.1% in 2023.</figcaption>
+  </figure>
+
+  <h2>What the group found</h2>
+  <p>After accounting for weapon, region and year, records of Black victims were 10 percentage points less likely to be marked solved than records of White victims.</p>
+
+  <h2>Limits</h2>
+  <p>This shows a pattern, not the reason for it. Police agencies report this data voluntarily, and "solved" means an offender was identified at the time of the report, which is not the same as an arrest.</p>
+
+  <p class="note">Done in Python, with help from AI coding tools.</p>
+</main>
+</body>
+</html>
