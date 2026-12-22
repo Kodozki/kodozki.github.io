@@ -34,6 +34,11 @@
   .pair-clearance { grid-template-columns:2.766fr 1fr; }
   .pair-switch { grid-template-columns:1fr 1fr; }
   .cols { display:grid; grid-template-columns:5fr 7fr; gap:40px; margin-top:12px; }
+  .classes { margin:44px 0 0; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; line-height:1.55; }
+  .classes h2 { font-family:var(--body); font-size:14px; font-weight:600; }
+  .classes ul { list-style:none; margin:8px 0 0; }
+  .classes li { max-width:820px; margin-bottom:8px; }
+  .classes b { font-weight:600; color:var(--ink); }
   footer { color:var(--muted); font-size:14px; margin-top:36px; }
   @media (max-width:760px) {
     main { padding:36px 16px 56px; }
@@ -158,6 +163,14 @@
       </div>
     </div>
   </article>
+
+  <section class="classes">
+    <h2>Class projects</h2>
+    <ul>
+      <li><b>Who gets answers?</b> COGS 108, group of 4. Studied how U.S. homicide solve rates differ by victim race, sex and age across 796,828 records. I did the region and year analysis.</li>
+      <li><b>Predicting NBA scoring.</b> COGS 109, group of 3. Tested whether college stats predict early NBA scoring better than draft combine results alone, for 770 players. I built the forward stepwise and decision tree models.</li>
+    </ul>
+  </section>
 
   <footer>Thomas Ton</footer>
 </main>
