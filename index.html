@@ -11,25 +11,42 @@
           --body:"Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", sans-serif; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { background:var(--bg); color:var(--ink); font:16px/1.6 var(--body); }
-  main { max-width:900px; margin:0 auto; padding:56px 24px 72px; }
+  main { max-width:1080px; margin:0 auto; padding:56px 24px 72px; }
   h1, h2 { font-family:var(--head); }
   h1 { font-size:42px; line-height:1.15; }
   .intro { color:var(--muted); margin-top:12px; max-width:600px; }
   nav { display:flex; flex-wrap:wrap; gap:20px; margin-top:16px; }
   a { color:var(--accent); }
-  article { display:grid; grid-template-columns:1fr 300px; gap:32px; align-items:start; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px; margin-top:28px; }
-  h2 { font-size:26px; }
+  article { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:32px; margin-top:28px; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; }
+  h2 { font-size:30px; line-height:1.2; }
   .when { color:var(--muted); font-size:14px; }
   article p.what { margin-top:10px; }
   h3 { font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-top:16px; }
   article p.case { color:var(--muted); margin-top:4px; }
   ul { margin:4px 0 0 20px; color:var(--muted); }
   li { margin-bottom:6px; }
-  .go { display:inline-block; margin-top:14px; background:var(--accent); color:#fff; text-decoration:none; padding:9px 16px; border-radius:8px; font-weight:600; font-size:15px; }
-  figure img { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:10px; }
-  figure.phone img { max-width:210px; margin:0 auto; border-radius:22px; }
+  .go { display:inline-block; flex:none; margin-top:4px; background:var(--accent); color:#fff; text-decoration:none; padding:9px 16px; border-radius:8px; font-weight:600; font-size:15px; }
+  .shots { display:grid; gap:16px; margin-top:24px; }
+  .shots img { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:10px; }
+  .phones { grid-template-columns:repeat(5, 1fr); }
+  .phones img { border-radius:20px; }
+  .pair-clearance { grid-template-columns:2.766fr 1fr; }
+  .pair-switch { grid-template-columns:1fr 1fr; }
+  .cols { display:grid; grid-template-columns:5fr 7fr; gap:40px; margin-top:12px; }
   footer { color:var(--muted); font-size:14px; margin-top:36px; }
-  @media (max-width:720px) { article { grid-template-columns:1fr; padding:22px; } h1 { font-size:32px; } }
+  @media (max-width:760px) {
+    main { padding:36px 16px 56px; }
+    article { padding:22px; }
+    h1 { font-size:32px; }
+    .top { flex-direction:column; gap:14px; }
+    .cols { display:flex; flex-direction:column; gap:0; }
+    .cols > div { display:contents; }
+    .cols h3.r, .cols p.r { order:1; }
+    .pair-switch, .pair-clearance { grid-template-columns:1fr; }
+    .pair-clearance img:last-child { display:none; }
+    .phones { grid-template-columns:repeat(5, 160px); overflow-x:auto; margin-right:-22px; padding-right:22px; }
+  }
 </style>
 </head>
 <body>
@@ -44,66 +61,102 @@
   </header>
 
   <article>
-    <div>
-      <h2>Squad</h2>
-      <div class="when">Figma prototype</div>
-      <p class="what">A mobile app for finding and merging friend groups to work or go out with.</p>
-      <h3>Problem</h3>
-      <p class="case">I wanted a way for adults to meet new people, both by locking in together, which young adults have recently picked up, and by going out, which everyone already loves.</p>
-      <h3>What I did</h3>
-      <ul>
-        <li>Started it as a group-dating app, then pivoted to a squad-based social app with Work and Play modes after feedback from 6 peers</li>
-        <li>Made merging a request the other squad accepts, never automatic</li>
-        <li>Dropped a separate preferences screen because preferences change, and used filters instead</li>
-        <li>Iterated the streak through 4 versions and landed on daily streaks, which match what users expect from other apps</li>
-      </ul>
-      <h3>Result</h3>
-      <p class="case">A 300-screen clickable Figma prototype.</p>
+    <div class="top">
+      <div>
+        <h2>Squad</h2>
+        <div class="when">Figma prototype</div>
+        <p class="what">A mobile app for finding and merging friend groups to work or go out with.</p>
+      </div>
       <a class="go" href="https://www.figma.com/proto/VTkv8f03jm4PHQrqrsgUvu/Squad-Finder-Prototype?node-id=8-2&amp;starting-point-node-id=8:2&amp;scaling=scale-down&amp;content-scaling=fixed&amp;hide-ui=1&amp;hotspot-hints=0">Try the prototype</a>
     </div>
-    <figure class="phone"><img src="img/squad.png" alt="A screen from the Squad prototype"></figure>
+    <div class="shots phones">
+      <img src="img/squad.png" alt="Squad login screen: Work hard. Play hard.">
+      <img src="img/squad-mode.png" alt="Choosing between Work and Play mode">
+      <img src="img/squad-work.png" alt="Finding squads in Work mode">
+      <img src="img/squad-play.png" alt="Finding squads in Play mode">
+      <img src="img/squad-merge.png" alt="Picking who is coming before sending a merge request">
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Problem</h3>
+        <p class="case">I wanted a way for adults to meet new people, both by locking in together, which young adults have recently picked up, and by going out, which everyone already loves.</p>
+        <h3 class="r">Result</h3>
+        <p class="case r">A 300-screen clickable Figma prototype.</p>
+      </div>
+      <div>
+        <h3>What I did</h3>
+        <ul>
+          <li>Started it as a group-dating app, then pivoted to a squad-based social app with Work and Play modes after feedback from 6 peers</li>
+          <li>Made merging a request the other squad accepts, never automatic</li>
+          <li>Dropped a separate preferences screen because preferences change, and used filters instead</li>
+          <li>Iterated the streak through 4 versions and landed on daily streaks, which match what users expect from other apps</li>
+        </ul>
+      </div>
+    </div>
   </article>
 
   <article>
-    <div>
-      <h2>Clearance</h2>
-      <div class="when">Chrome extension and iPhone Shortcut</div>
-      <p class="what">Blocks distracting sites until your work is done, built with AI coding tools.</p>
-      <h3>Problem</h3>
-      <p class="case">Site blockers run on timers, not on whether your work is actually done, and people turn them off a lot of the time.</p>
-      <h3>What I did</h3>
-      <ul>
-        <li>Made it check real work on its own (Google Tasks, email, Canvas due dates, job applications and unanswered LinkedIn messages), so there is no box to tick to get around it</li>
-        <li>Let each person turn on only the checks that fit them, so students and people with jobs can both use it</li>
-        <li>Used one backend in the user's own Google account for both the browser and the phone, and kept the last answer when a source fails instead of unblocking</li>
-        <li>Added a daily streak, a free time window and your own list of blocked sites, with suggestions from Chrome history</li>
-      </ul>
-      <h3>Result</h3>
-      <p class="case">Published on GitHub with a setup guide, so anyone can run it for free.</p>
+    <div class="top">
+      <div>
+        <h2>Clearance</h2>
+        <div class="when">Chrome extension and iPhone Shortcut</div>
+        <p class="what">Blocks distracting sites until your work is done, built with AI coding tools.</p>
+      </div>
       <a class="go" href="https://github.com/Kodozki/clearance">View on GitHub</a>
     </div>
-    <figure><img src="img/clearance.png" alt="The Clearance blocked page listing work left to do, with example data"></figure>
+    <div class="shots pair-clearance">
+      <img src="img/clearance.png" alt="The Clearance blocked page listing work left to do, with example data">
+      <img src="img/clearance-popup.png" alt="The Clearance extension popup, with example data">
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Problem</h3>
+        <p class="case">Site blockers run on timers, not on whether your work is actually done, and people turn them off a lot of the time.</p>
+        <h3 class="r">Result</h3>
+        <p class="case r">Published on GitHub with a setup guide, so anyone can run it for free.</p>
+      </div>
+      <div>
+        <h3>What I did</h3>
+        <ul>
+          <li>Made it check real work on its own (time spent working, Google Tasks, email, Canvas due dates, job applications and unanswered LinkedIn messages), so there is no box to tick to get around it</li>
+          <li>Let each person turn on only the checks that fit them, so students and people with jobs can both use it</li>
+          <li>Used one backend in the user's own Google account for both the browser and the phone, and kept the last answer when a source fails instead of unblocking</li>
+          <li>Added a daily streak, a free time window, a once-a-day break and your own list of blocked sites, with suggestions from Chrome history</li>
+        </ul>
+      </div>
+    </div>
   </article>
 
   <article>
-    <div>
-      <h2>Switch Score</h2>
-      <div class="when">NBA defense analytics site</div>
-      <p class="what">Measures how well NBA players guard multiple positions, built with AI coding tools.</p>
-      <h3>Problem</h3>
-      <p class="case">Coaches want players they can switch onto anyone. Can a player cover three positions, on both ends, without becoming a liability?</p>
-      <h3>What I did</h3>
-      <ul>
-        <li>Used Python to process 2026–27 NBA.com and databallr matchup data</li>
-        <li>Designed a 0 to 100 score, and set a player's position by who he actually guards, after an earlier version double-counted his stats</li>
-        <li>Weighted offense and defense 50/50 so a player's score doesn't move without him playing differently</li>
-        <li>Built a lineup finder that ranks five-man lineups by fit</li>
-      </ul>
-      <h3>Result</h3>
-      <p class="case">The defense part held up from one half of the season to the other (0.29 correlation, versus 0.05 for plain FG% allowed, through Nov 28), and the score correlates 0.35 with DPM, so it is related to overall impact but measures something different.</p>
+    <div class="top">
+      <div>
+        <h2>Switch Score</h2>
+        <div class="when">NBA defense analytics site</div>
+        <p class="what">Measures how well NBA players guard multiple positions, built with AI coding tools.</p>
+      </div>
       <a class="go" href="https://kodozki.github.io/switch-score/">Open the site</a>
     </div>
-    <figure><img src="img/switch-score.png" alt="The Switch Score website"></figure>
+    <div class="shots pair-switch">
+      <img src="img/switch-score-chart.png" alt="Chart of every player's offense end against their defense end">
+      <img src="img/switch-score.png" alt="The player table ranked by Switch Score">
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Problem</h3>
+        <p class="case">Coaches want players they can switch onto anyone. Can a player cover three positions, on both ends, without becoming a liability?</p>
+        <h3 class="r">Result</h3>
+        <p class="case r">The defense side partly held up from one half of the season to the other (0.43 correlation, versus 0.14 for plain FG% allowed, through Dec 20), and the score correlates 0.40 with DPM, so it is related to overall impact but measures something different.</p>
+      </div>
+      <div>
+        <h3>What I did</h3>
+        <ul>
+          <li>Used Python to process 2026–27 NBA.com and databallr matchup data</li>
+          <li>Designed a 0 to 100 score, and set a player's position by who he actually guards, after an earlier version double-counted his stats</li>
+          <li>Weighted offense and defense 50/50 so a player's score doesn't move without him playing differently</li>
+          <li>Built a lineup finder that ranks five-man lineups by fit</li>
+        </ul>
+      </div>
+    </div>
   </article>
 
   <footer>Thomas Ton</footer>
